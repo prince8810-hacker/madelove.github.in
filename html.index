@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Message Generator</title>
+    <style>
+        /* CSS for Minimalist Design and Centering */
+        body {
+            /* Full viewport height, white background */
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            
+            /* Flexbox to center content */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px; /* Padding for mobile safety */
+            box-sizing: border-box;
+        }
+
+        #message-container {
+            /* Max width to keep lines readable, centered text */
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        #message {
+            /* Big, clean font */
+            font-size: 2.5em; /* Large font size */
+            font-weight: 700;
+            color: #333333; /* Dark gray text */
+            line-height: 1.4;
+        }
+
+        /* Mobile-friendly adjustments */
+        @media (max-width: 600px) {
+            #message {
+                font-size: 1.5em; /* Smaller font on small screens */
+            }
+        }
+
+        #next-button {
+            /* Simple, modern button style */
+            background-color: #007bff; /* Primary blue color */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #next-button:hover {
+            background-color: #0056b3;
+        }
+
+        #next-button:active {
+            transform: scale(0.98); /* Slight press effect */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="message-container">
+        <p id="message">Click "Next" to see a random thought!</p>
+    </div>
+
+    <button id="next-button">Next</button>
+
+    <script>
+        // JavaScript for Message Logic
+        const messages = [
+            "When was the last time you fought for stupid stuff?",
+            "Remember that time you laughed so hard your stomach hurt?",
+            "What's one thing you are truly grateful for today?",
+            "If you could have dinner with anyone, who would it be?",
+            "Are you proud of the progress you've made recently?",
+            "What's the silliest mistake you made this week?",
+            "Have you called your best friend lately?",
+            "What tiny goal can you achieve right now?",
+            "Is the journey more important than the destination?",
+            "What's your favorite smell in the whole world?"
+        ];
+
+        const messageDisplay = document.getElementById('message');
+        const nextButton = document.getElementById('next-button');
+        let lastIndex = -1; // To help ensure the next message is different
+
+        // Function to get a random, non-repeating message
+        function getRandomMessage() {
+            let randomIndex;
+            // Loop to ensure the same message isn't picked twice in a row
+            do {
+                randomIndex = Math.floor(Math.random() * messages.length);
+            } while (randomIndex === lastIndex);
+            
+            lastIndex = randomIndex;
+            return messages[randomIndex];
+        }
+
+        // Function to update the message on the screen
+        function updateMessage() {
+            messageDisplay.textContent = getRandomMessage();
+        }
+
+        // Add event listener to the button
+        nextButton.addEventListener('click', updateMessage);
+
+        // Initial load of the message when the page opens
+        // This ensures the first message is one of the random ones instead of the placeholder
+        window.onload = updateMessage;
+    </script>
+
+</body>
+</html>
